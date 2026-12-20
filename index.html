@@ -639,6 +639,39 @@ h2{font-size:clamp(36px,5.8vw,78px);line-height:1.02;letter-spacing:-.035em}
   .people{padding:150px 0 110px}
   .try{padding-top:150px}
 }
+
+/* ---- bolder: stacked sheets, giant services band, bigger scene ---- */
+.people.light,.try,.fam.light,.hel,#safety{position:relative;border-radius:var(--sheet) var(--sheet) 0 0;margin-top:calc(var(--sheet)*-1)}
+:root{--sheet:56px}
+#safety{border-radius:var(--sheet)}
+.fam.light{padding-bottom:calc(40px + var(--sheet))}
+.try{padding-bottom:calc(110px + var(--sheet))}
+.people.light{padding-bottom:calc(110px + var(--sheet))}
+.hel{padding-bottom:calc(140px + var(--sheet))}
+.marquee{border-bottom:0;padding:54px 0 calc(54px + var(--sheet));-webkit-mask:none;mask:none}
+.track{gap:60px;animation-duration:70s}
+.track>span{font-size:clamp(34px,5.2vw,68px);font-weight:600;letter-spacing:-.03em;gap:18px;color:var(--brand-txt);line-height:1.2}
+.track>span b{color:#fff;font-weight:600}
+.track>span::after{font-size:.42em;margin-inline-start:44px;align-self:center}
+.scene{width:calc(100% - 32px);max-width:1680px;height:min(88svh,880px);border-radius:44px}
+.sg{max-width:600px;padding:26px 34px;border-radius:30px}
+.sg b{font-size:clamp(26px,3.8vw,52px);letter-spacing:-.03em;line-height:1.05}
+.sg span{font-size:clamp(15px,1.3vw,18px);margin-top:10px}
+.scene-tabs button{min-height:48px;padding:0 22px;font-size:15.5px}
+.scene-glass{bottom:112px}
+.hero .ctas .btn{min-height:58px;padding:0 30px;font-size:17px}
+.hero p.sub{font-size:19px}
+.wait h2{font-size:clamp(38px,6vw,84px);max-width:13em}
+.safe h3{font-size:21px}
+@media (max-width:860px){
+  :root{--sheet:32px}
+  .marquee{padding:34px 0 calc(34px + var(--sheet))}
+  .scene{border-radius:30px;height:min(76svh,600px)}
+  .sg{padding:16px 18px;border-radius:22px}
+  .scene-tabs{flex-wrap:wrap;justify-content:center;row-gap:8px}
+  .scene-tabs button{min-height:44px;padding:0 14px;font-size:14px}
+  .scene-glass{bottom:136px}
+}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.hero-photo{animation:none}.h-cards .fc{animation:none}}
 </style>
