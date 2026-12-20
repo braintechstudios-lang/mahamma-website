@@ -419,7 +419,7 @@ input[type=range]:focus-visible{outline:3px solid var(--amber);outline-offset:2p
 
 /* header: transparent over the hero photo, glass once scrolled, hides on scroll down */
 header{position:fixed;top:0;left:0;right:0;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid transparent;transition:transform .35s cubic-bezier(.2,.7,.2,1),background .3s,backdrop-filter .3s,border-color .3s,box-shadow .3s}
-header.scrolled{background:rgba(11,11,12,.42);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border-bottom-color:rgba(255,255,255,.08);box-shadow:none}
+header.scrolled{background:rgba(11,11,12,.62);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border-bottom-color:rgba(255,255,255,.08);box-shadow:none}
 header.hide{transform:translateY(-100%)}
 header nav a{text-shadow:0 1px 8px rgba(0,0,0,.35)}
 .hero{min-height:100svh;padding-top:64px}
@@ -614,6 +614,31 @@ footer.foot{padding:84px 0 28px;color:var(--muted);font-size:15px;border-top:1px
   footer.foot{padding-top:60px}
 }
 @media (prefers-reduced-motion:reduce){.scene-imgs img{transition:opacity .3s}.sg{transition:opacity .3s}.rphone,.scene{transform:none;opacity:1}.btn.white::after{display:none}}
+
+/* ---- bold pass: light and colour sections, bigger type ---- */
+.light{--bg:#F4F0E8;--card:#FFFFFF;--el:#E8E2D6;--line:#D8D1C3;--ink:#0B0B0C;--muted:#55545A;--faint:#8D8980;--brand-soft:#F3DDE4;--brand-txt:#8A1538;--green:#1E7A47;background:var(--bg);color:var(--ink);color-scheme:light}
+.light .phone,.light .solo,.light .scene,.light .ph,.hel .phone,.hel .ph{--bg:#0B0B0C;--card:#161618;--el:#222225;--line:#2C2C30;--ink:#F5F5F7;--muted:#A1A1A6;--faint:#5A5A60;--brand-soft:#34121D;--brand-txt:#E4738F;--green:#7FD1A0;color:var(--ink);color-scheme:dark}
+.light .steps li.on{background:transparent}
+.light .safe{box-shadow:0 1px 0 var(--line)}
+.light .btn.ghost-d{background:var(--ink);color:#fff}
+.light .phone{box-shadow:0 40px 70px -40px rgba(11,11,12,.55)}
+.hel{background:var(--brand);--muted:#F3D6DE;--faint:#D7A6B4;--line:rgba(255,255,255,.26);--brand-soft:rgba(255,255,255,.16);--brand-txt:#fff}
+.hel .mega .mw{color:rgba(255,255,255,.3)}
+.hel .mega .mw.lit{color:#fff}
+.hel .hel-list .ic{background:rgba(255,255,255,.16);color:#fff}
+.hel .who{color:#F3D6DE}
+h2{font-size:clamp(36px,5.8vw,78px);line-height:1.02;letter-spacing:-.035em}
+[dir=rtl] h2{line-height:1.3;letter-spacing:0}
+.lede{font-size:clamp(18px,1.5vw,21px);max-width:32em;margin-top:20px}
+.safe-left h2{font-size:clamp(32px,3.9vw,52px)}
+.wait h2{font-size:clamp(34px,5vw,64px)}
+.people h2{max-width:11em}
+.fam-head h2{max-width:9em}
+@media (min-width:861px){
+  section{padding:140px 0}
+  .people{padding:150px 0 110px}
+  .try{padding-top:150px}
+}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.hero-photo{animation:none}.h-cards .fc{animation:none}}
 </style>
@@ -666,7 +691,7 @@ footer.foot{padding:84px 0 28px;color:var(--muted);font-size:15px;border-top:1px
 
 <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
 
-<section class="people" aria-labelledby="pplH">
+<section class="people light" aria-labelledby="pplH">
   <div class="wrap">
     <h2 class="rv" id="pplH" data-t="pplH">Whatever the job, there's a neighbour for it.</h2>
     <p class="lede rv" style="--d:.1s" data-t="pplL">Parents, students, retirees and neighbours across Doha, helping each other with the small jobs that fill a week.</p>
@@ -738,7 +763,7 @@ footer.foot{padding:84px 0 28px;color:var(--muted);font-size:15px;border-top:1px
   <div class="wrap"><p class="note" data-t="tryNote">This page uses simple sample matching to preview the idea; the app itself uses AI. Prices are examples.</p></div>
 </section>
 
-<section id="families" class="fam">
+<section id="families" class="fam light">
   <div class="wrap">
     <div class="fam-top">
     <div class="fam-head rv">
@@ -810,7 +835,7 @@ footer.foot{padding:84px 0 28px;color:var(--muted);font-size:15px;border-top:1px
   </div>
 </section>
 
-<section id="safety">
+<section id="safety" class="light">
   <div class="wrap split">
     <div class="rv safe-left">
       <h2 data-t="safH">Safe by design, not by luck.</h2>
