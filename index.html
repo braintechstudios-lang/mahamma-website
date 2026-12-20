@@ -462,6 +462,14 @@ header nav a{text-shadow:0 1px 8px rgba(0,0,0,.35)}
 .fi{background:rgba(255,255,255,.16);color:#fff}
 .fi.g{background:rgba(127,209,160,.22);color:#BFF0D2}
 .sw{background:#2FA563}
+@media (min-width:861px) and (max-width:1100px){
+  .hero .h-left{grid-column:auto}
+  .hero>.wrap:not(.facts){grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px}
+  .hero .tag{font-size:clamp(48px,6.4vw,72px)}
+  .hero p.sub{font-size:16.5px}
+  .fc2{display:none}
+  .fc1{inset-inline-end:0;bottom:14%}
+}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.hero-photo{animation:none}.h-cards .fc{animation:none}}
 </style>

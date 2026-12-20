@@ -1,5 +1,9 @@
 # Mahamma website
 
+**Live now:** https://braintechstudios-lang.github.io/mahamma-website/ (GitHub Pages, repo `braintechstudios-lang/mahamma-website`, deploys on every push to `main`).
+On GitHub Pages the waitlist form can't store emails (it is set up for Netlify Forms), so it shows a "not connected yet" message. To collect emails, either host on Netlify or point the form at a form service.
+
+
 A static one-page site: `index.html` plus screenshots in `img/`. No build step.
 English and Arabic (RTL), switched with the button at the top right. `?lang=ar` opens it in Arabic.
 
