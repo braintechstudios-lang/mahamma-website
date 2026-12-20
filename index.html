@@ -470,6 +470,45 @@ header nav a{text-shadow:0 1px 8px rgba(0,0,0,.35)}
   .fc2{display:none}
   .fc1{inset-inline-end:0;bottom:14%}
 }
+
+/* who can earn, privacy note */
+.who{margin-top:16px;font-size:14.5px;line-height:1.55;color:var(--muted);max-width:36em}
+.privacy{max-width:34em;margin:18px auto 0;font-size:13.5px;line-height:1.55;color:#F2D9E0;opacity:.9}
+/* built app screens: sized in em off the frame width so they shrink with the phone */
+.solo,.phone:has(.mock){container-type:inline-size}
+.mock{border-radius:28px;background:#0B0B0C;aspect-ratio:9/20;overflow:hidden;padding:2.4em 1.28em 1.28em;font-size:12.5px;font-size:4.55cqw;color:var(--ink);display:flex;flex-direction:column;gap:.8em;line-height:1.35}
+.solo .mock{position:absolute;top:7px;left:7px;width:calc(100% - 14px);font-size:4.45cqw}
+.mk-top{display:flex;align-items:center;gap:.6em;font-size:1.2em}
+.mk-top svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[dir=rtl] .mk-top svg{transform:scaleX(-1)}
+.mk-eyebrow{font-family:'IBM Plex Mono',monospace;font-size:.84em;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-txt);margin:.4em 0 0}
+[dir=rtl] .mk-eyebrow{font-family:inherit;letter-spacing:0;font-size:.92em;font-weight:600}
+.mock h4{margin:0;font-size:1.5em;line-height:1.2;font-weight:600}
+.mk-rows{margin:.3em 0 0;background:var(--card);border-radius:1.1em;padding:.3em 1em}
+.mk-rows div{display:flex;justify-content:space-between;gap:.8em;padding:.55em 0;border-top:1px solid #1F1F22}
+.mk-rows div:first-child{border-top:0}
+.mk-rows dt{color:var(--muted)}
+.mk-rows dd{margin:0;text-align:end}
+.mk-hold dd{font-size:1.2em;font-weight:600}
+.mk-note{color:var(--muted);font-size:.92em;line-height:1.5;margin:0}
+.mono{font-family:'IBM Plex Mono',monospace;direction:ltr;unicode-bidi:isolate}
+.mock-earn h4{font-size:1.76em;margin-top:.6em}
+.mk-card{background:#fff;color:#0B0B0C;border-radius:1.3em;padding:1.1em}
+.mk-card .mk-eyebrow{color:#7A1530;margin:0}
+.mk-big{font-size:2.4em;font-weight:600;margin:.2em 0;line-height:1.1}
+.mk-big span{font-size:.4em;font-weight:500;color:#55555C}
+.mk-mini{display:flex;gap:1.8em;font-size:.84em;color:#55555C}
+.mk-mini b{display:block;color:#0B0B0C;font-size:1.14em}
+.mk-line{display:flex;gap:.8em;align-items:center;background:var(--card);border-radius:1.1em;padding:.8em}
+.mk-line b{display:block;font-size:1em}
+.mk-line span:not(.fi){color:var(--muted);font-size:.88em}
+.mk-line .fi{width:2.6em;height:2.6em;border-radius:.8em;flex:none}
+.mk-line .fi svg{width:1.3em;height:1.3em}
+.mk-sub{font-weight:600;font-size:1.04em;margin:.3em 0 0}
+.mk-job{display:flex;justify-content:space-between;align-items:center;gap:.6em;background:var(--card);border-radius:1.1em;padding:.8em 1em}
+.mk-job b{display:block;font-size:1em}
+.mk-job span{color:var(--muted);font-size:.84em}
+.mk-plus{color:var(--green);font-size:.96em;white-space:nowrap}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.hero-photo{animation:none}.h-cards .fc{animation:none}}
 </style>
@@ -497,7 +536,7 @@ header nav a{text-shadow:0 1px 8px rgba(0,0,0,.35)}
     <div class="h-left">
       <h1 class="tag" lang="ar"><span class="w" style="--i:0">فزعة</span> <span class="w" style="--i:1">الجار</span> <span class="w" style="--i:2">للجار</span></h1>
       <p class="tag-en" data-t="tagEn">A neighbour's help for a neighbour.</p>
-      <p class="sub" data-t="heroSub">Homework help, a heavy sofa, a run across town. Mahamma, "a task" in Arabic, puts you in touch with verified neighbours nearby, and you pay through the app only when the job is done.</p>
+      <p class="sub" data-t="heroSub">Homework help, a heavy sofa, a run across town. Mahamma, "a task" in Arabic, puts you in touch with verified neighbours nearby, and your card is only charged when the job is done.</p>
       <div class="ctas">
         <a class="btn white" href="#waitlist" data-t="ctaWait">Join the waitlist</a>
         <a class="btn ghost" href="#families" data-t="ctaHow">See how it works</a>
@@ -514,7 +553,7 @@ header nav a{text-shadow:0 1px 8px rgba(0,0,0,.35)}
   </div>
   <ul class="facts wrap">
     <li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15c.5-1.2 1.4-1.8 2.5-1.8S11.5 13.8 12 15M14 10h4M14 13h3"/><circle cx="9.5" cy="10.5" r="1.8"/></svg><span data-t="fact1">Every helper's Qatar ID checked</span></li>
-    <li><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-t="fact2">Paid only when the job is done</span></li>
+    <li><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-t="fact2">Charged only when the job is done</span></li>
     <li><svg viewBox="0 0 24 24"><path d="M4 5h8M8 3v2M6 5c0 4 2.5 7 6 8M10 5c0 3-2.5 6-6 8M13 21l4-10 4 10M14.5 17.5h5"/></svg><span data-t="fact3">Arabic and English, translated</span></li>
     <li><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M12 12v9M9 18h6"/></svg><span data-t="fact4">Women helpers only, if you prefer</span></li>
   </ul>
@@ -526,7 +565,7 @@ header nav a{text-shadow:0 1px 8px rgba(0,0,0,.35)}
 <section class="people" aria-labelledby="pplH">
   <div class="wrap">
     <h2 class="rv" id="pplH" data-t="pplH">Whatever the job, there's a neighbour for it.</h2>
-    <p class="lede rv" style="--d:.1s" data-t="pplL">Students, parents, retirees and new arrivals across Doha, helping each other with the small jobs that fill a week.</p>
+    <p class="lede rv" style="--d:.1s" data-t="pplL">Parents, students, retirees and neighbours across Doha, helping each other with the small jobs that fill a week.</p>
   </div>
   <div class="tiles">
     <figure class="tile t1" data-sp="-0.10"><img src="img/p-teacher.jpg" alt="A teacher helping a young student with his work" data-ta="altT1" loading="lazy"></figure>
@@ -566,13 +605,25 @@ header nav a{text-shadow:0 1px 8px rgba(0,0,0,.35)}
         <li><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg></div><div><h3 data-t="f1h">Post a job in your own words</h3><p data-t="f1p">Type or say what you need, in English or Arabic. Our AI turns it into a clear job post: the kind of help, the area, the time and the hours.</p></div></li>
         <li><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/></svg></div><div><h3 data-t="f2h">Verified helpers nearby apply</h3><p data-t="f2p">Helpers with that skill get a ping and apply with their price and a short note.</p></div></li>
         <li><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></div><div><h3 data-t="f3h">Pick from a list ranked by reviews</h3><p data-t="f3p">See every applicant's rating, jobs done and distance. Choose the one you like.</p></div></li>
-        <li><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><div><h3 data-t="f4h">Payment is held until it's done</h3><p data-t="f4p">When you book, the money is held safely in the app. The helper is paid only when you confirm the job is done.</p></div></li>
+        <li><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><div><h3 data-t="f4h">Charged only when it's done</h3><p data-t="f4p">When you book, the price is held on your card. You're only charged once you confirm the job is done, and the helper is paid then.</p></div></li>
       </ol>
       <div class="stick">
         <div class="phone solo">
           <img class="scr on" src="img/map.jpg" alt="Map of verified helpers nearby" data-ta="altMap">
           <img class="scr" src="img/nearby.jpg" alt="List of nearby helpers ranked by reviews" data-ta="altNearby" loading="lazy">
-          <img class="scr" src="img/held.jpg" alt="Booking sent, with the amount held from the wallet" data-ta="altHeld" loading="lazy">
+          <div class="scr mock" role="img" aria-label="Booking sent, with the price held on the card until the job is done" data-tl="altHold">
+            <div class="mk-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><b data-t="mkBook">Book</b></div>
+            <p class="mk-eyebrow" data-t="mkSent">Booking sent</p>
+            <h4 data-t="mkWait">Waiting for Ravi to accept</h4>
+            <dl class="mk-rows">
+              <div><dt data-t="mkWith">With</dt><dd><bdi>Ravi S.</bdi></dd></div>
+              <div><dt data-t="mkSvc">Service</dt><dd data-t="mkSvcV">Home tech setup</dd></div>
+              <div><dt data-t="mkWhen">When</dt><dd data-t="mkWhenV">Tomorrow, 4:00 pm</dd></div>
+              <div><dt data-t="mkWhere">Where</dt><dd data-t="mkWhereV">Al Sadd</dd></div>
+              <div class="mk-hold"><dt data-t="mkHeld">Held on your card</dt><dd class="mono">QAR 187</dd></div>
+            </dl>
+            <p class="mk-note" data-t="mkNote">Nothing is charged yet. Your card is only charged after you mark the job done. Cancel before the job and the hold is released.</p>
+          </div>
         </div>
         <div class="seg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       </div>
@@ -584,20 +635,27 @@ header nav a{text-shadow:0 1px 8px rgba(0,0,0,.35)}
   <div class="wrap">
     <h2 class="mega" data-t="helH">Earn on your own time.</h2>
     <figure class="ph wide rv"><img src="img/p-reading.jpg" alt="A young woman helping a girl with her reading at a desk" data-ta="altHel" loading="lazy" data-par="0.1">
-      <figcaption class="fc fc-on"><span class="fi g"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12.5h2M3 10h18"/></svg></span><div><b data-t="fc4b">Job done, paid out</b><span data-t="fc4s">Reading help, 1 hour</span></div></figcaption></figure>
+      <figcaption class="fc fc-on"><span class="fi g"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12.5h2M3 10h18"/></svg></span><div><b data-t="fc4b">Paid to your Tap account</b><span data-t="fc4s">Reading help, 1 hour</span></div></figcaption></figure>
     <div class="hel-row">
       <div class="hel-left">
-      <p class="lede rv" style="--d:.1s" data-t="helL">Students, new arrivals, people with a skill and a free afternoon. Like driving for a ride app, but for everyday jobs close to home.</p>
+      <p class="lede rv" style="--d:.1s" data-t="helL">Qataris and residents who are allowed to work, with a skill and a free afternoon. Like driving for a ride app, but for everyday jobs close to home.</p>
+      <p class="who rv" style="--d:.15s" data-t="helWho">Who can earn: Qatari citizens, and residents allowed to work with their sponsor's written approval, a work permit or student permission. Our team checks and approves every helper, and tutors also need a police good-conduct certificate.</p>
         <ol class="hel-list">
       <li class="rv" style="--d:0.00s"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="3"/></svg></div><div><h3 data-t="h1h">Go online</h3><p data-t="h1p">Flip the switch and families nearby can find and book you.</p></div></li>
       <li class="rv" style="--d:0.10s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div><div><h3 data-t="h2h">Apply with your price</h3><p data-t="h2p">See new requests that match your skills and send your price with a short note.</p></div></li>
-      <li class="rv" style="--d:0.20s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div><div><h3 data-t="h3h">Do the job, earn</h3><p data-t="h3p">Check in when you arrive, start together, and get paid when it's confirmed done.</p></div></li>
-      <li class="rv" style="--d:0.30s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v9M19 10v9M9 10v9M15 10v9M3 21h18"/></svg></div><div><h3 data-t="h4h">Cash out to your bank</h3><p data-t="h4p">Add your Qatar IBAN and move your earnings out whenever you like.</p></div></li>
+      <li class="rv" style="--d:0.20s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div><div><h3 data-t="h3h">Do the job, earn</h3><p data-t="h3p">Check in when you arrive, start together, and get paid once the family confirms it's done.</p></div></li>
+      <li class="rv" style="--d:0.30s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v9M19 10v9M9 10v9M15 10v9M3 21h18"/></svg></div><div><h3 data-t="h4h">Paid straight to your Tap account</h3><p data-t="h4p">Your pay goes straight to your own Tap account, and every tip goes 100% to you.</p></div></li>
     </ol>
       </div>
       <div class="phones hel-phones rv" style="--d:.2s">
         <div class="phone"><img src="img/helper-today.jpg" alt="Helper's Today screen with a new tutoring request" data-ta="altToday" loading="lazy"></div>
-        <div class="phone"><img src="img/earnings.jpg" alt="Helper earnings ready to cash out" data-ta="altEarn" loading="lazy"></div>
+        <div class="phone"><div class="mock mock-earn" role="img" aria-label="Helper earnings paid straight to their Tap account" data-tl="altPaid">
+          <h4 data-t="mkEarn">Earnings</h4>
+          <div class="mk-card"><p class="mk-eyebrow" data-t="mkPaidTo">Paid to your Tap account</p><p class="mk-big"><span>QAR</span> 61</p><div class="mk-mini"><div><span data-t="mkAll">All time</span><b class="mono">QAR 61</b></div><div><span data-t="mkJobs">Jobs</span><b class="mono">1</b></div></div></div>
+          <div class="mk-line"><span class="fi g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span><div><b data-t="mkTap">Tap account connected</b><span data-t="mkTapS">Pay arrives here after each job</span></div></div>
+          <p class="mk-sub" data-t="mkDone">Completed jobs</p>
+          <div class="mk-job"><div><b data-t="mkTut">Tutoring</b><span data-t="mkTutS">Mariam, Thu 3 Dec, incl. QAR 10 tip</span></div><b class="mk-plus mono">+QAR 61</b></div>
+        </div></div>
       </div>
     </div>
 
@@ -610,7 +668,7 @@ header nav a{text-shadow:0 1px 8px rgba(0,0,0,.35)}
       <h2 data-t="safH">Safe by design, not by luck.</h2>
       <p class="lede" data-t="safL">Every booking, chat and payment stays inside Mahamma, so there's a record and someone to turn to.</p>
       <div class="grid4">
-        <div class="safe rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2M14 10h4M14 13h3"/></svg></div><h3 data-t="s1h">Qatar ID + selfie</h3><p data-t="s1p">Every helper's Qatar ID is checked against a live selfie before they can work.</p></div>
+        <div class="safe rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2M14 10h4M14 13h3"/></svg></div><h3 data-t="s1h">Qatar ID + selfie</h3><p data-t="s1p">Every helper's Qatar ID is checked against a live selfie, and our team approves them before they can work.</p></div>
         <div class="safe rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/><path d="M8 8l8 8"/></svg></div><h3 data-t="s2h">No phone numbers in chat</h3><p data-t="s2p">Numbers are blocked automatically, so everyone's privacy is protected.</p></div>
         <div class="safe rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M12 12v9M9 18h6"/></svg></div><h3 data-t="s3h">Women helpers only</h3><p data-t="s3p">Turn it on and only women helpers see and apply to your jobs.</p></div>
         <div class="safe rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h8M8 3v2M6 5c0 4 2.5 7 6 8M10 5c0 3-2.5 6-6 8M13 21l4-10 4 10M14.5 17.5h5"/></svg></div><h3 data-t="s4h">Arabic ⇄ English translation</h3><p data-t="s4p">Chats and voice notes are translated by AI, so language is never a barrier.</p></div>
@@ -647,6 +705,7 @@ header nav a{text-shadow:0 1px 8px rgba(0,0,0,.35)}
       <button class="btn white" type="submit" data-t="join">Join the waitlist</button>
     </form>
     <p id="msg" role="status" aria-live="polite"></p>
+    <p class="privacy rv" style="--d:.25s" data-t="privacy">Privacy: we only collect your email, to tell you when Mahamma opens in your area. We don't sell it or share it with anyone. Want it deleted? Reply to any email from us and ask, and we'll remove it.</p>
   </div>
 </div>
 </main>
@@ -661,32 +720,38 @@ header nav a{text-shadow:0 1px 8px rgba(0,0,0,.35)}
 <script>
 {
 const AR = {
-  nav1:'كيف يعمل', nav2:'للمساعدين', nav3:'الأمان', nav4:'الرسوم',
+  nav1:'كيف يعمل', nav2:'للمساعدين', nav3:'الأمان',
   altHero:'أب وابنه الصغير في الدوحة يبتسمان', fc1b:'تم تأكيد الحجز', fc1s:'واجب رياضيات، السد', fc1t:'اليوم، 5:00 مساءً',
   fc2b:'تم التحقق من البطاقة الشخصية', fc2s:'مطابقة مع صورة سيلفي مباشرة',
-  pplH:'مهما كانت المهمة، هناك جار يساعدك.', pplL:'طلاب وآباء ومتقاعدون ووافدون جدد في أنحاء الدوحة، يساعدون بعضهم في المهام الصغيرة التي تملأ الأسبوع.',
+  pplH:'مهما كانت المهمة، هناك جار يساعدك.', pplL:'آباء وطلاب ومتقاعدون وجيران في أنحاء الدوحة، يساعدون بعضهم في المهام الصغيرة التي تملأ الأسبوع.',
   altT1:'معلمة تساعد طالبًا صغيرًا في دروسه', altT2:'امرأة بالحجاب تلتقط صورة على البحر', altT3:'سفن الداو أمام أفق الدوحة', altT4:'رجل بالثوب الأبيض يتحدث على الهاتف', altT5:'سوق واقف مع علم قطر',
   altFam:'أم ترفع طفلها الصغير في الهواء', fc3b:'مساعدك في الطريق', fc3s:'يصل خلال 12 دقيقة',
-  altHel:'شابة تساعد طفلة في القراءة على مكتب', fc4b:'تمت المهمة وتم الدفع', fc4s:'مساعدة في القراءة، ساعة واحدة',
+  altHel:'شابة تساعد طفلة في القراءة على مكتب', fc4b:'تم الدفع إلى حسابك في Tap', fc4s:'مساعدة في القراءة، ساعة واحدة',
   altSafe:'امرأة بالحجاب في ضوء المساء الدافئ', fc5b:'مساعدات نساء فقط', fc5s:'مفعّل لهذا الحجز',
+  helWho:'من يمكنه الكسب: المواطنون القطريون، والمقيمون المسموح لهم بالعمل بموافقة كتابية من الكفيل أو تصريح عمل أو إذن للطلاب. يراجع فريقنا كل مساعد ويعتمده، ويحتاج المدرّسون أيضًا إلى شهادة حسن سيرة وسلوك.',
+  mkBook:'حجز', mkSent:'تم إرسال الحجز', mkWait:'بانتظار قبول رافي', mkWith:'مع', mkSvc:'الخدمة', mkSvcV:'إعداد الأجهزة المنزلية', mkWhen:'الموعد', mkWhenV:'غدًا، 4:00 مساءً', mkWhere:'المكان', mkWhereV:'السد',
+  mkHeld:'محجوز على بطاقتك', mkNote:'لم يُخصم أي مبلغ بعد. لا تُخصم بطاقتك إلا بعد أن تؤكّد إنجاز المهمة. وإذا ألغيت قبل الموعد يُلغى الحجز.',
+  altHold:'تم إرسال الحجز والسعر محجوز على البطاقة حتى إنجاز المهمة', altPaid:'أرباح المساعد تصل مباشرة إلى حسابه في Tap',
+  mkEarn:'الأرباح', mkPaidTo:'تم الدفع إلى حسابك في Tap', mkAll:'الإجمالي', mkJobs:'المهام', mkTap:'حساب Tap مرتبط', mkTapS:'يصل أجرك هنا بعد كل مهمة', mkDone:'المهام المنجزة', mkTut:'دروس خصوصية', mkTutS:'مريم، الخميس 3 ديسمبر، شاملة إكرامية 10 ر.ق',
+  privacy:'الخصوصية: نجمع بريدك الإلكتروني فقط لنخبرك عندما تنطلق مهمة في منطقتك. لا نبيعه ولا نشاركه مع أي جهة. تريد حذفه؟ ردّ على أي رسالة منّا واطلب ذلك، وسنحذفه.',
   tagEn:'A neighbour\'s help for a neighbour.',
-  heroSub:'مساعدة في الواجبات، كنبة ثقيلة، مشوار عبر المدينة. تربطك مهمة بجيران موثّقين قريبين منك، وتدفع عبر التطبيق فقط بعد إنجاز المهمة.',
+  heroSub:'مساعدة في الواجبات، كنبة ثقيلة، مشوار عبر المدينة. تربطك مهمة بجيران موثّقين قريبين منك، ولا تُخصم بطاقتك إلا بعد إنجاز المهمة.',
   ctaWait:'انضم إلى قائمة الانتظار', ctaHow:'كيف يعمل', ios:'App Store — قريبًا', play:'Google Play — قريبًا',
   famH:'تحتاج مساعدة؟ اسأل جيرانك.',
   famL:'نقل كنبة، واجب الرياضيات، واي فاي بطيء، مشاوير في المدينة. لا مزيد من السؤال في المجموعات والدفع نقدًا لشخص غريب.',
   f1h:'اكتب المهمة بكلماتك', f1p:'اكتب أو قل ما تحتاجه بالعربية أو الإنجليزية. يحوّله الذكاء الاصطناعي إلى طلب واضح: نوع المساعدة والمنطقة والوقت وعدد الساعات.',
   f2h:'مساعدون موثّقون قريبون يتقدّمون', f2p:'يصل إشعار لأصحاب هذه المهارة، فيتقدّمون بسعرهم مع ملاحظة قصيرة.',
   f3h:'اختر من قائمة مرتّبة حسب التقييمات', f3p:'شاهد تقييم كل متقدّم وعدد مهامه المنجزة وبُعده عنك، واختر من يناسبك.',
-  f4h:'المبلغ محجوز حتى تنتهي المهمة', f4p:'عند الحجز يُحجز المبلغ بأمان داخل التطبيق، ولا يُدفع للمساعد إلا بعد أن تؤكّد إنجاز المهمة.',
+  f4h:'لا دفع إلا بعد إنجاز المهمة', f4p:'عند الحجز يُحجز السعر على بطاقتك، ولا تُخصم إلا بعد أن تؤكّد إنجاز المهمة، وعندها يُدفع للمساعد.',
   helH:'اكسب في وقتك.',
-  helL:'طلاب، وافدون جدد، وكل من لديه مهارة ووقت فراغ. مثل تطبيقات التوصيل، لكن لأعمال يومية قريبة من بيتك.',
+  helL:'قطريون ومقيمون مسموح لهم بالعمل، لديهم مهارة ووقت فراغ. مثل تطبيقات التوصيل، لكن لأعمال يومية قريبة من بيتك.',
   h1h:'كن متاحًا', h1p:'فعّل الزر، فيتمكّن الناس القريبون من إيجادك وحجزك.',
   h2h:'تقدّم بسعرك', h2p:'شاهد الطلبات الجديدة التي تناسب مهاراتك وأرسل سعرك مع ملاحظة قصيرة.',
-  h3h:'أنجز المهمة واكسب', h3p:'سجّل وصولك، وابدأ مع العميل، واستلم أجرك عند تأكيد الإنجاز.',
-  h4h:'اسحب أرباحك إلى البنك', h4p:'أضف رقم الآيبان القطري وحوّل أرباحك متى شئت.',
+  h3h:'أنجز المهمة واكسب', h3p:'سجّل وصولك، ابدأ المهمة مع العائلة، واحصل على أجرك بعد أن تؤكد العائلة إنجازها.',
+  h4h:'الدفع مباشرة إلى حسابك في Tap', h4p:'يصل أجرك مباشرة إلى حسابك الخاص في Tap، وتذهب الإكرامية كاملة لك.',
   safH:'الأمان من التصميم، لا بالصدفة.',
   safL:'كل حجز ومحادثة ودفعة تبقى داخل مهمة، فهناك سجلّ دائمًا وجهة تلجأ إليها.',
-  s1h:'البطاقة الشخصية القطرية + صورة سيلفي', s1p:'نتحقّق من البطاقة الشخصية لكل مساعد بمطابقتها مع صورة سيلفي قبل أن يبدأ العمل.',
+  s1h:'البطاقة الشخصية القطرية + صورة سيلفي', s1p:'نتحقق من البطاقة الشخصية لكل مساعد بمطابقتها مع صورة سيلفي مباشرة، ويعتمده فريقنا قبل أن يبدأ العمل.',
   s2h:'لا أرقام هواتف في المحادثة', s2p:'تُحجب الأرقام تلقائيًا لحماية خصوصية الجميع.',
   s3h:'مساعدات نساء فقط', s3p:'فعّل الخيار، فلا ترى طلباتك ولا تتقدّم لها إلا المساعدات.',
   s4h:'ترجمة عربي ⇄ إنجليزي', s4p:'تُترجم المحادثات والرسائل الصوتية بالذكاء الاصطناعي، فلا تقف اللغة عائقًا.',
@@ -694,9 +759,8 @@ const AR = {
   waitL:'مهمة يعمل الآن على iOS و Android. اترك بريدك الإلكتروني وسنخبرك يوم الإطلاق في قطر.',
   join:'انضم إلى قائمة الانتظار', emailPh:'بريدك الإلكتروني',
   foot:'© 2026 مهمة، الدوحة، قطر',
-  altMap:'خريطة الدوحة تُظهر مساعدين موثّقين قريبين وأسعارهم بالساعة', altNearby:'قائمة المساعدين القريبين مرتّبة حسب التقييمات',
-  altHeld:'تم إرسال الحجز والمبلغ محجوز من المحفظة', altArrived:'مراحل الحجز تُظهر وصول المساعد',
-  altToday:'شاشة اليوم للمساعد مع طلب تدريس جديد', altEarn:'أرباح المساعد جاهزة للسحب',
+  altMap:'خريطة الدوحة تُظهر مساعدين موثّقين قريبين وأسعارهم بالساعة', altNearby:'قائمة المساعدين القريبين مرتّبة حسب التقييمات', altArrived:'مراحل الحجز تُظهر وصول المساعد',
+  altToday:'شاشة اليوم للمساعد مع طلب تدريس جديد',
   altChat:'محادثة بين العميل والمساعد داخل التطبيق', altAr:'التطبيق بالعربية يعرض المساعدين القريبين',
   fact1:'نتحقّق من البطاقة الشخصية لكل مساعد', fact2:'الدفع فقط بعد إنجاز المهمة', fact3:'عربي وإنجليزي مع الترجمة', fact4:'مساعدات نساء فقط إن أردت',
   replay:'أعد تشغيل المحادثة', altChat:'عرض لمحادثة: يُخفى رقم الهاتف تلقائيًا وتُترجم رسالة بالعربية',
@@ -713,6 +777,7 @@ const $$ = s => [...document.querySelectorAll(s)];
 $$('[data-t]').forEach(e => EN[e.dataset.t] = e.textContent);
 $$('[data-ta]').forEach(e => EN[e.dataset.ta] = e.alt);
 $$('[data-tp]').forEach(e => EN[e.dataset.tp] = e.placeholder);
+$$('[data-tl]').forEach(e => EN[e.dataset.tl] = e.getAttribute('aria-label'));
 let lang = 'en';
 
 function setLang(l){
@@ -723,6 +788,7 @@ function setLang(l){
   $$('[data-t]').forEach(e => { e.textContent = D[e.dataset.t] ?? EN[e.dataset.t]; });
   $$('[data-ta]').forEach(e => { e.alt = D[e.dataset.ta] ?? EN[e.dataset.ta]; });
   $$('[data-tp]').forEach(e => { if (l === 'ar') e.placeholder = D[e.dataset.tp]; else e.placeholder = EN[e.dataset.tp]; });
+  $$('[data-tl]').forEach(e => e.setAttribute('aria-label', (l === 'ar' && D[e.dataset.tl]) || EN[e.dataset.tl]));
   // the English tagline translation stays English; hide it in Arabic where the title already says it
   document.querySelector('.tag-en').hidden = l === 'ar';
   const b = document.getElementById('lang');
