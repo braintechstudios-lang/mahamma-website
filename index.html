@@ -513,14 +513,36 @@ header nav a{text-shadow:0 1px 8px rgba(0,0,0,.35)}
 .scene-tabs button[aria-selected=true]{background:#fff;color:#0B0B0C;box-shadow:none}
 .scene-tabs button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 /* ---- demo: centred, card rises ---- */
-.try{background:var(--bg);padding-bottom:120px;overflow:hidden}
+.try{background:var(--bg);padding-bottom:110px;overflow-x:clip}
 .try-head{text-align:center}
 .try-head h2{max-width:15em;margin-inline:auto}
 .try-head .lede{margin-inline:auto}
-.try-stage{max-width:720px}
-.ask-bar textarea{margin-top:32px;min-height:84px;border-radius:24px;background:var(--el);border-color:transparent;text-align:start}
-.ask-bar .chips{justify-content:center}
-.rise{margin-top:44px;transform:translateY(calc((1 - var(--rk,1))*150px)) scale(calc(.86 + var(--rk,1)*.14));opacity:calc(.25 + var(--rk,1)*.75);will-change:transform}
+.rp-track{height:185svh;margin-top:10px}
+.rp-sticky{position:sticky;top:0;height:100svh;display:grid;place-items:center;padding-top:24px}
+.rphone{width:min(350px,calc(100vw - 48px),calc((100svh - 96px)*.5));aspect-ratio:1/2;border-radius:48px;background:#1B1B1F;padding:9px;box-shadow:inset 0 0 0 1.5px #34343A,0 50px 90px -40px rgba(0,0,0,.9);transform:translateY(calc((1 - var(--rk,1))*170px)) scale(calc(.88 + var(--rk,1)*.12));will-change:transform}
+.rp-screen{position:relative;height:100%;border-radius:40px;background:#0E0E10;overflow:hidden}
+.rp-bar{display:flex;align-items:baseline;gap:8px;padding:20px 20px 0;font-size:15px}
+.rp-bar span{color:var(--muted);font-size:14px}
+.rp-view{position:absolute;inset:52px 0 0;padding:14px 16px 18px;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none;opacity:0;transform:translateY(26px) scale(.98);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.rp-view::-webkit-scrollbar{display:none}
+.rp-view.on{opacity:1;transform:none;pointer-events:auto}
+.rp-ask:not(.on){transform:translateY(-22px) scale(.98)}
+.rp-hi{font:600 24px/1.15 var(--display);letter-spacing:-.01em;margin:6px 0 0}
+.rp-ask textarea{margin-top:14px;min-height:78px;border-radius:20px;background:var(--el);border-color:transparent;font-size:16px;padding:13px 15px;resize:none}
+.rp-ask .chips{margin-top:10px;gap:7px}
+.rp-ask .chip{font-size:13px;padding:8px 12px;min-height:40px;line-height:1.3}
+.rp-go{margin-top:auto;min-height:48px;flex:none}
+.rp-ask .chips{margin-bottom:12px}
+.rphone .jobcard{padding:20px 18px 18px;border-radius:24px;box-shadow:none;max-width:none;margin:0}
+.rphone .jobcard h3{font-size:22px;margin-top:12px}
+.rphone .jobcard dl{margin-top:14px;padding-top:14px;gap:8px 14px}
+.rphone .jobcard .price{margin-top:14px;padding:13px 14px;border-radius:16px}
+.rphone .jobcard .price b{font-size:21px}
+.rphone .jobcard .near{margin-top:10px;font-size:13px}
+.rp-back{margin-top:auto;flex:none;min-height:46px;border:0;border-radius:999px;background:var(--el);color:var(--ink);font:600 15px var(--display);cursor:pointer;transition:background .2s,transform .2s}
+.rp-res .jobcard{margin-bottom:12px}
+.rp-back:hover{background:var(--brand-soft)}
+.rp-back:active{transform:scale(.97)}
 .try .note{text-align:center;margin-top:26px}
 /* ---- hero photo folds into a card as you scroll away (desktop) ---- */
 @media (min-width:861px){
@@ -560,7 +582,7 @@ footer.foot{padding:84px 0 28px;color:var(--muted);font-size:15px;border-top:1px
   footer.foot{padding-top:60px}
   .foot-mark{margin-top:44px}
 }
-@media (prefers-reduced-motion:reduce){.scene-imgs img{transition:opacity .3s}.sg{transition:opacity .3s}.rise,.scene,.foot-mark span{transform:none;opacity:1}.btn.white::after{display:none}}
+@media (prefers-reduced-motion:reduce){.scene-imgs img{transition:opacity .3s}.sg{transition:opacity .3s}.rphone,.scene,.foot-mark span{transform:none;opacity:1}.btn.white::after{display:none}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.hero-photo{animation:none}.h-cards .fc{animation:none}}
 </style>
@@ -645,14 +667,26 @@ footer.foot{padding:84px 0 28px;color:var(--muted);font-size:15px;border-top:1px
     <h2 data-t="tryH">Say it the way you'd say it to a neighbour.</h2>
     <p class="lede" data-t="tryL">Type a job like you'd text a friend, in English or Arabic, and watch it become a clear job post with a fair price. Or tap an example:</p>
   </div>
-  <div class="wrap try-stage">
-    <div class="ask-bar rv" style="--d:.1s" id="askBar">
-      <textarea id="ask" rows="2" aria-label="Describe your job" data-tp="askPh" placeholder="e.g. Help me move a sofa in Al Sadd tomorrow at 5pm"></textarea>
-      <div class="chips" id="chips"></div>
+  <div class="rp-track" id="rpTrack">
+    <div class="rp-sticky">
+      <div class="rphone" id="rphone">
+        <div class="rp-screen">
+          <div class="rp-bar" aria-hidden="true"><b>Mahamma</b><span lang="ar">مهمة</span></div>
+          <div class="rp-view rp-ask on" id="rpAsk">
+            <p class="rp-hi" data-t="rpHi">What do you need a hand with?</p>
+            <textarea id="ask" rows="2" aria-label="Describe your job" data-tp="askPh" placeholder="e.g. Help me move a sofa in Al Sadd tomorrow at 5pm"></textarea>
+            <div class="chips" id="chips"></div>
+            <button type="button" class="btn white rp-go" id="rpGo" data-t="rpGo">Make my job post</button>
+          </div>
+          <div class="rp-view rp-res" id="rpRes" inert>
+            <div class="jobcard" id="job" aria-live="polite"></div>
+            <button type="button" class="rp-back" id="rpBack" data-t="rpBack">Ask for something else</button>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="rise" id="rise"><div class="jobcard" id="job" aria-live="polite"></div></div>
-    <p class="note" data-t="tryNote">This page uses simple sample matching to preview the idea; the app itself uses AI. Prices are examples.</p>
   </div>
+  <div class="wrap"><p class="note" data-t="tryNote">This page uses simple sample matching to preview the idea; the app itself uses AI. Prices are examples.</p></div>
 </section>
 
 <section id="families" class="fam">
@@ -831,6 +865,7 @@ const AR = {
   sc4b:'الدوحة بعيون أهلها', sc4s:'شخص يعرف المدينة يأخذك في جولة فيها.',
   footTag:'فزعة الجار للجار، في أنحاء الدوحة.', footNav:'روابط التذييل', footExp:'استكشف', footTry:'جرّب كتابة مهمة', footApp:'حمّل التطبيق',
   footAS:'App Store، قريبًا', footGP:'Google Play، قريبًا', footLang:'اللغة', footTop:'العودة إلى الأعلى',
+  rpHi:'بماذا نساعدك اليوم؟', rpGo:'أنشئ طلب المهمة', rpBack:'اطلب شيئًا آخر',
   tagEn:'A neighbour\'s help for a neighbour.',
   heroSub:'مساعدة في الواجبات، كنبة ثقيلة، مشوار عبر المدينة. تربطك مهمة بجيران موثّقين قريبين منك، ولا تُخصم بطاقتك إلا بعد إنجاز المهمة.',
   ctaWait:'انضم إلى قائمة الانتظار', ctaHow:'كيف يعمل', ios:'App Store — قريبًا', play:'Google Play — قريبًا',
@@ -1217,16 +1252,27 @@ document.addEventListener('langchange', () => { drawChips(); drawJob(false); });
   sc.addEventListener('pointerleave', restart);
   new IntersectionObserver(es => { vis = es[0].isIntersecting; restart(); }, {threshold: .35}).observe(sc);
 
-  const askBar = $('askBar'), rise = $('rise'), hero = document.querySelector('.hero'), mark = document.querySelector('.foot-mark'), markSpan = mark.firstElementChild;
+  const track = $('rpTrack'), rphone = $('rphone'), vAsk = $('rpAsk'), vRes = $('rpRes'), hero = document.querySelector('.hero'), mark = document.querySelector('.foot-mark'), markSpan = mark.firstElementChild;
   const c01 = v => Math.max(0, Math.min(1, v));
+  let touched = false, pending = false;
+  const setView = res => { if (vRes.classList.contains('on') === res) return; vRes.classList.toggle('on', res); vAsk.classList.toggle('on', !res); vRes.inert = !res; vAsk.inert = res; };
+  $('chips').addEventListener('click', e => { if (e.target.closest('.chip')) { touched = true; pending = true; if (calm) { pending = false; setView(true); } } });
+  new MutationObserver(() => { if (pending && !$('job').classList.contains('thinking')) { pending = false; setTimeout(() => setView(true), 250); } }).observe($('job'), {childList: true});
+  $('ask').addEventListener('input', e => { if (e.isTrusted) touched = true; });
+  $('ask').addEventListener('focus', () => { touched = true; });
+  $('rpGo').addEventListener('click', () => { touched = true; setView(true); });
+  $('rpBack').addEventListener('click', () => { touched = true; setView(false); });
   let t2 = false;
   function fx2(){
     t2 = false; if (calm) return;
     const H = innerHeight;
     let r = sc.getBoundingClientRect();
     if (r.bottom > -200 && r.top < H + 200) sc.style.setProperty('--sk', c01((H - r.top) / (H * 0.6)).toFixed(3));
-    r = askBar.getBoundingClientRect();
-    if (r.bottom > -400 && r.top < H + 400) rise.style.setProperty('--rk', c01((H * 0.95 - r.bottom) / (H * 0.42)).toFixed(3));
+    r = track.getBoundingClientRect();
+    if (r.bottom > -200 && r.top < H + 300) {
+      rphone.style.setProperty('--rk', c01((H - r.top) / (H * 0.8)).toFixed(3));
+      if (!touched) { const p = c01(-r.top / Math.max(1, r.height - H)); if (p > 0.42) setView(true); else if (p < 0.3) setView(false); }
+    }
     if (scrollY < H * 1.3) hero.style.setProperty('--hk', c01(scrollY / (H * 0.7)).toFixed(3));
     r = mark.getBoundingClientRect();
     if (r.top < H + 100) markSpan.style.setProperty('--fk', c01((H - r.top) / (r.height * 1.1)).toFixed(3));
