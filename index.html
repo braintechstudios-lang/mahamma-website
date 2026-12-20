@@ -120,9 +120,6 @@ input[type=email]{flex:1 1 240px;min-height:52px;border-radius:999px;border:0;pa
 #msg{min-height:1.6em;margin-top:16px;font-weight:500;color:#fff}
 .wait .soon{justify-content:center}
 
-footer{padding:40px 0;color:var(--muted);font-size:14.5px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
-footer .logo{font-size:18px;color:var(--ink)}
 
 @media (max-width:860px){
   section{padding:72px 0}
@@ -377,11 +374,6 @@ input[type=range]:focus-visible{outline:3px solid var(--amber);outline-offset:2p
 .people{padding:110px 0 60px;overflow:hidden}
 .people .wrap{max-width:var(--wrap)}
 .people h2{max-width:14em}
-.tiles{display:flex;gap:18px;align-items:center;justify-content:center;margin-top:56px;padding:40px 20px}
-.tile{margin:0;flex:none;border-radius:26px;overflow:hidden;background:var(--card);transform:translateY(var(--ty,0px))}
-.tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.tile:hover img{transform:scale(1.06)}
-.t1{width:250px;height:190px}.t2{width:220px;height:300px}.t3{width:330px;height:240px}.t4{width:210px;height:290px}.t5{width:240px;height:200px}
 
 /* photo cards inside sections */
 .ph{position:relative;margin:0;border-radius:28px;overflow:hidden;background:var(--card)}
@@ -407,9 +399,6 @@ input[type=range]:focus-visible{outline:3px solid var(--amber);outline-offset:2p
   .h-cards{position:absolute;inset:14px 16px auto;min-height:0;height:min(40svh,330px)}
   .fc2{inset-inline-end:0;bottom:0;top:auto}
   .fc{max-width:240px;font-size:13px}
-  .tiles{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:30px;padding:10px 20px 20px;scrollbar-width:none}
-  .tiles::-webkit-scrollbar{display:none}
-  .tile{scroll-snap-align:center;transform:none}
   .fam-top{grid-template-columns:minmax(0,1fr);gap:28px}
   .ph.wide{aspect-ratio:4/3}
 }
@@ -505,6 +494,73 @@ header nav a{text-shadow:0 1px 8px rgba(0,0,0,.35)}
 .mk-job b{display:block;font-size:1em}
 .mk-job span{color:var(--muted);font-size:.84em}
 .mk-plus{color:var(--green);font-size:.96em;white-space:nowrap}
+
+/* ---- scene: photo, glass panel, pill tabs ---- */
+.scene{position:relative;width:min(1240px,calc(100% - 40px));height:min(78svh,700px);margin:56px auto 0;border-radius:36px;overflow:hidden;background:var(--card);transform:scale(calc(.9 + var(--sk,1)*.1));transform-origin:50% 0;will-change:transform}
+.scene-imgs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .9s ease,transform 6s cubic-bezier(.2,.7,.2,1)}
+.scene-imgs img.on{opacity:1;transform:none}
+.scene-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,0) 40%,rgba(11,11,12,.72))}
+.scene-glass{position:absolute;inset-inline:0;bottom:104px;display:grid;justify-items:center;padding:0 20px}
+.sg{grid-area:1/1;max-width:440px;text-align:center;padding:20px 26px;border-radius:24px;background:rgba(24,24,28,.34);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);color:#fff;opacity:0;transform:translateY(18px) scale(.97);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.sg.on{opacity:1;transform:none}
+.sg b{display:block;font-size:clamp(22px,2.6vw,30px);letter-spacing:-.01em;line-height:1.15}
+.sg span{display:block;margin-top:6px;color:rgba(255,255,255,.82);font-size:15.5px}
+.scene-tabs{position:absolute;inset-inline:0;bottom:28px;display:flex;justify-content:center;gap:8px;padding:0 16px;overflow-x:auto;scrollbar-width:none}
+.scene-tabs::-webkit-scrollbar{display:none}
+.scene-tabs button{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:999px;font:600 14.5px var(--display);color:#fff;background:rgba(24,24,28,.38);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);cursor:pointer;transition:background .3s,color .3s,transform .2s}
+.scene-tabs button:hover{transform:translateY(-2px)}
+.scene-tabs button:active{transform:scale(.96)}
+.scene-tabs button[aria-selected=true]{background:#fff;color:#0B0B0C;box-shadow:none}
+.scene-tabs button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+/* ---- demo: centred, card rises ---- */
+.try{background:var(--bg);padding-bottom:120px;overflow:hidden}
+.try-head{text-align:center}
+.try-head h2{max-width:15em;margin-inline:auto}
+.try-head .lede{margin-inline:auto}
+.try-stage{max-width:720px}
+.ask-bar textarea{margin-top:32px;min-height:84px;border-radius:24px;background:var(--el);border-color:transparent;text-align:start}
+.ask-bar .chips{justify-content:center}
+.rise{margin-top:44px;transform:translateY(calc((1 - var(--rk,1))*150px)) scale(calc(.86 + var(--rk,1)*.14));opacity:calc(.25 + var(--rk,1)*.75);will-change:transform}
+.try .note{text-align:center;margin-top:26px}
+/* ---- hero photo folds into a card as you scroll away (desktop) ---- */
+@media (min-width:861px){
+  .hero-photo{clip-path:inset(calc(var(--hk,0)*12%) calc(var(--hk,0)*5%) calc(var(--hk,0)*36%) calc(var(--hk,0)*6%) round calc(var(--hk,0)*64px))}
+}
+/* ---- buttons: press and sheen ---- */
+.btn{position:relative;overflow:hidden}
+.btn.white::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(122,21,48,.14) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.btn.white:hover::after{transform:translateX(120%)}
+.btn:active{transform:scale(.96)}
+/* ---- footer ---- */
+footer.foot{padding:84px 0 28px;color:var(--muted);font-size:15px;border-top:1px solid var(--line);overflow:hidden}
+.foot-top{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:40px 32px;align-items:start}
+.foot-brand .logo{font-size:26px;color:var(--ink)}
+.foot-brand .logo span{font-size:24px}
+.foot-brand p{margin:12px 0 22px;max-width:22em;font-size:16.5px}
+.foot-col{display:grid;gap:12px;justify-items:start}
+.foot-col b{color:var(--ink);font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin-bottom:4px}
+[dir=rtl] .foot-col b{letter-spacing:0;font-size:14.5px}
+.foot-col a,.foot-lang{color:var(--muted);text-decoration:none;background:none;border:0;padding:0;font:inherit;cursor:pointer;min-height:28px;transition:color .2s,transform .2s}
+.foot-col a:hover,.foot-lang:hover{color:#fff;transform:translateX(4px)}
+[dir=rtl] .foot-col a:hover,[dir=rtl] .foot-lang:hover{transform:translateX(-4px)}
+.foot-lang[aria-pressed=true]{color:#fff;font-weight:600}
+.foot-mark{margin:64px 0 0;text-align:center;line-height:.8;font:700 clamp(64px,19.5vw,300px)/.8 var(--display);letter-spacing:-.04em;white-space:nowrap;user-select:none}
+.foot-mark span{display:inline-block;background:linear-gradient(180deg,#2C2C31,rgba(44,44,49,.05) 92%);-webkit-background-clip:text;background-clip:text;color:transparent;transform:translateY(calc((1 - var(--fk,1))*38%));will-change:transform}
+.foot-bot{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;margin-top:28px;font-size:14px}
+.foot-up{display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;min-height:44px;padding:0 16px;border-radius:999px;background:var(--el);transition:background .2s,transform .2s}
+.foot-up:hover{background:var(--brand-soft);transform:translateY(-2px)}
+.foot-up svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:860px){
+  .scene{height:min(72svh,560px);border-radius:28px;margin-top:34px;width:calc(100% - 32px)}
+  .scene-tabs{justify-content:flex-start;bottom:18px}
+  .scene-glass{bottom:82px}
+  .sg{padding:16px 18px}
+  .foot-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .foot-brand{grid-column:1/-1}
+  footer.foot{padding-top:60px}
+  .foot-mark{margin-top:44px}
+}
+@media (prefers-reduced-motion:reduce){.scene-imgs img{transition:opacity .3s}.sg{transition:opacity .3s}.rise,.scene,.foot-mark span{transform:none;opacity:1}.btn.white::after{display:none}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.hero-photo{animation:none}.h-cards .fc{animation:none}}
 </style>
@@ -562,26 +618,40 @@ header nav a{text-shadow:0 1px 8px rgba(0,0,0,.35)}
     <h2 class="rv" id="pplH" data-t="pplH">Whatever the job, there's a neighbour for it.</h2>
     <p class="lede rv" style="--d:.1s" data-t="pplL">Parents, students, retirees and neighbours across Doha, helping each other with the small jobs that fill a week.</p>
   </div>
-  <div class="tiles">
-    <figure class="tile t1" data-sp="-0.10"><img src="img/p-teacher.jpg" alt="A teacher helping a young student with his work" data-ta="altT1" loading="lazy"></figure>
-    <figure class="tile t2" data-sp="0.08"><img src="img/p-corniche.jpg" alt="A woman in a hijab taking a photo by the sea" data-ta="altT2" loading="lazy"></figure>
-    <figure class="tile t3" data-sp="-0.05"><img src="img/p-dhows.jpg" alt="Dhow boats in front of the Doha skyline" data-ta="altT3" loading="lazy"></figure>
-    <figure class="tile t4" data-sp="0.12"><img src="img/p-call.jpg" alt="A man in a white thobe on a phone call" data-ta="altT4" loading="lazy"></figure>
-    <figure class="tile t5" data-sp="-0.08"><img src="img/p-souq.jpg" alt="Souq Waqif with the Qatar flag" data-ta="altT5" loading="lazy"></figure>
+  <div class="scene" id="scene">
+    <div class="scene-imgs">
+      <img class="on" src="img/p-teacher.jpg" alt="A teacher helping a young student with his work" data-ta="altT1" loading="lazy">
+      <img src="img/p-souq.jpg" alt="Souq Waqif with the Qatar flag" data-ta="altT5" loading="lazy">
+      <img src="img/p-call.jpg" alt="A man in a white thobe on a phone call" data-ta="altT4" loading="lazy">
+      <img src="img/p-corniche.jpg" alt="A woman in a hijab taking a photo by the sea" data-ta="altT2" loading="lazy">
+    </div>
+    <div class="scene-shade" aria-hidden="true"></div>
+    <div class="scene-glass" aria-live="polite">
+      <div class="sg on"><b data-t="sc1b">Homework, sorted</b><span data-t="sc1s">A tutor from your neighbourhood, at your table this evening.</span></div>
+      <div class="sg"><b data-t="sc2b">Errands, off your list</b><span data-t="sc2s">Groceries, pickups and souq runs, done by someone nearby.</span></div>
+      <div class="sg"><b data-t="sc3b">Wi-Fi and tech, fixed</b><span data-t="sc3s">A neighbour who knows routers, printers and new phones.</span></div>
+      <div class="sg"><b data-t="sc4b">Doha, shown by a local</b><span data-t="sc4s">Someone who knows the city takes you around it.</span></div>
+    </div>
+    <div class="scene-tabs" role="tablist" aria-label="Kinds of help" data-tl="scTabs">
+      <button type="button" role="tab" aria-selected="true" data-t="sc1">Homework help</button>
+      <button type="button" role="tab" aria-selected="false" data-t="sc2">Errands</button>
+      <button type="button" role="tab" aria-selected="false" data-t="sc3">Tech help</button>
+      <button type="button" role="tab" aria-selected="false" data-t="sc4">City guide</button>
+    </div>
   </div>
 </section>
 <section id="try" class="try">
-  <div class="wrap split">
-    <div class="rv">
-      <h2 data-t="tryH">Say it the way you'd say it to a neighbour.</h2>
-      <p class="lede" data-t="tryL">Type a job like you'd text a friend, in English or Arabic, and watch it become a clear job post with a fair price. Or tap an example:</p>
-      <textarea id="ask" rows="3" aria-label="Describe your job" data-tp="askPh" placeholder="e.g. Help me move a sofa in Al Sadd tomorrow at 5pm"></textarea>
+  <div class="wrap try-head rv">
+    <h2 data-t="tryH">Say it the way you'd say it to a neighbour.</h2>
+    <p class="lede" data-t="tryL">Type a job like you'd text a friend, in English or Arabic, and watch it become a clear job post with a fair price. Or tap an example:</p>
+  </div>
+  <div class="wrap try-stage">
+    <div class="ask-bar rv" style="--d:.1s" id="askBar">
+      <textarea id="ask" rows="2" aria-label="Describe your job" data-tp="askPh" placeholder="e.g. Help me move a sofa in Al Sadd tomorrow at 5pm"></textarea>
       <div class="chips" id="chips"></div>
-      <p class="note" data-t="tryNote">This page uses simple sample matching to preview the idea; the app itself uses AI. Prices are examples.</p>
     </div>
-    <div class="rv" style="--d:.15s">
-      <div class="jobcard" id="job" aria-live="polite"></div>
-    </div>
+    <div class="rise" id="rise"><div class="jobcard" id="job" aria-live="polite"></div></div>
+    <p class="note" data-t="tryNote">This page uses simple sample matching to preview the idea; the app itself uses AI. Prices are examples.</p>
   </div>
 </section>
 
@@ -705,10 +775,35 @@ header nav a{text-shadow:0 1px 8px rgba(0,0,0,.35)}
 </div>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span class="logo">Mahamma <span lang="ar">مهمة</span></span>
-    <span><span data-t="foot">© 2026 Mahamma, Doha, Qatar</span></span>
+<footer class="foot" id="foot">
+  <div class="wrap foot-top">
+    <div class="foot-brand">
+      <span class="logo">Mahamma <span lang="ar">مهمة</span></span>
+      <p data-t="footTag">A neighbour's help for a neighbour, across Doha.</p>
+      <a class="btn white" href="#waitlist" data-t="ctaWait">Join the waitlist</a>
+    </div>
+    <div class="foot-col" role="navigation" aria-label="Footer" data-tl="footNav">
+      <b data-t="footExp">Explore</b>
+      <a href="#families" data-t="nav1">How it works</a>
+      <a href="#helpers" data-t="nav2">For helpers</a>
+      <a href="#safety" data-t="nav3">Safety</a>
+      <a href="#try" data-t="footTry">Try a job post</a>
+    </div>
+    <div class="foot-col">
+      <b data-t="footApp">Get the app</b>
+      <span data-t="footAS">App Store, coming soon</span>
+      <span data-t="footGP">Google Play, coming soon</span>
+    </div>
+    <div class="foot-col">
+      <b data-t="footLang">Language</b>
+      <button type="button" class="foot-lang" data-l="en" lang="en">English</button>
+      <button type="button" class="foot-lang" data-l="ar" lang="ar">العربية</button>
+    </div>
+  </div>
+  <div class="foot-mark" aria-hidden="true"><span>Mahamma</span></div>
+  <div class="wrap foot-bot">
+    <span data-t="foot">© 2026 Mahamma, Doha, Qatar</span>
+    <a href="#top" class="foot-up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span data-t="footTop">Back to top</span></a>
   </div>
 </footer>
 
@@ -729,6 +824,13 @@ const AR = {
   altHold:'تم إرسال الحجز والسعر محجوز على البطاقة حتى إنجاز المهمة', altPaid:'أرباح المساعد تصل مباشرة إلى حسابه في Tap',
   mkEarn:'الأرباح', mkPaidTo:'تم الدفع إلى حسابك في Tap', mkAll:'الإجمالي', mkJobs:'المهام', mkTap:'حساب Tap مرتبط', mkTapS:'يصل أجرك هنا بعد كل مهمة', mkDone:'المهام المنجزة', mkTut:'دروس خصوصية', mkTutS:'مريم، الخميس 3 ديسمبر، شاملة إكرامية 10 ر.ق',
   privacy:'الخصوصية: نجمع بريدك الإلكتروني فقط لنخبرك عندما تنطلق مهمة في منطقتك. لا نبيعه ولا نشاركه مع أي جهة. تريد حذفه؟ ردّ على أي رسالة منّا واطلب ذلك، وسنحذفه.',
+  sc1:'مساعدة في الواجبات', sc2:'مشاوير', sc3:'مساعدة تقنية', sc4:'جولة في المدينة', scTabs:'أنواع المساعدة',
+  sc1b:'الواجبات تحت السيطرة', sc1s:'مدرّس من حيّك، على طاولتك هذا المساء.',
+  sc2b:'مشاويرك تُنجز عنك', sc2s:'بقالة واستلام طلبات وجولات السوق، يقوم بها شخص قريب منك.',
+  sc3b:'الواي فاي والأجهزة تعمل', sc3s:'جار يفهم في الراوتر والطابعة والجوال الجديد.',
+  sc4b:'الدوحة بعيون أهلها', sc4s:'شخص يعرف المدينة يأخذك في جولة فيها.',
+  footTag:'فزعة الجار للجار، في أنحاء الدوحة.', footNav:'روابط التذييل', footExp:'استكشف', footTry:'جرّب كتابة مهمة', footApp:'حمّل التطبيق',
+  footAS:'App Store، قريبًا', footGP:'Google Play، قريبًا', footLang:'اللغة', footTop:'العودة إلى الأعلى',
   tagEn:'A neighbour\'s help for a neighbour.',
   heroSub:'مساعدة في الواجبات، كنبة ثقيلة، مشوار عبر المدينة. تربطك مهمة بجيران موثّقين قريبين منك، ولا تُخصم بطاقتك إلا بعد إنجاز المهمة.',
   ctaWait:'انضم إلى قائمة الانتظار', ctaHow:'كيف يعمل', ios:'App Store — قريبًا', play:'Google Play — قريبًا',
@@ -811,6 +913,7 @@ form.addEventListener('submit', async ev => {
     form.reset(); say('thanks');
   } catch(e) { say('offline'); }
 });
+
 }
 </script>
 <script>
@@ -894,7 +997,7 @@ onScroll();
 
 /* ---- photo parallax: hero photo, floating cards, tiles, section photos ---- */
 const heroPhoto = document.querySelector('.hero-photo'), heroCards = [...document.querySelectorAll('.h-cards .fc')];
-const tiles = [...document.querySelectorAll('.tile')], parImgs = [...document.querySelectorAll('[data-par]')];
+const parImgs = [...document.querySelectorAll('[data-par]')];
 let parTick = false;
 function par(){
   parTick = false; if (calm) return;
@@ -903,7 +1006,6 @@ function par(){
     heroPhoto.style.setProperty('--hy', (y * 0.3) + 'px');
     heroCards.forEach((c, i) => c.style.setProperty('--cy', (-y * (i ? 0.22 : 0.12)) + 'px'));
   }
-  if (innerWidth > 860) tiles.forEach(t => { const r = t.getBoundingClientRect(); t.style.setProperty('--ty', ((r.top + r.height/2 - H/2) * +t.dataset.sp) + 'px'); });
   parImgs.forEach(im => { const r = im.parentElement.getBoundingClientRect(); if (r.bottom > 0 && r.top < H) im.style.setProperty('--iy', ((r.top + r.height/2 - H/2) * -(+im.dataset.par)) + 'px'); });
 }
 addEventListener('scroll', () => { if (!parTick) { parTick = true; requestAnimationFrame(par); } }, {passive:true});
@@ -1098,6 +1200,45 @@ ask.addEventListener('input', think);
 drawChips(); drawJob(false);
 
 document.addEventListener('langchange', () => { drawChips(); drawJob(false); });
+
+/* ---- scene tabs, rising job card, hero fold, footer ---- */
+{
+  const sc = $('scene'), imgs = [...sc.querySelectorAll('.scene-imgs img')], sgs = [...sc.querySelectorAll('.sg')], tabs = [...sc.querySelectorAll('.scene-tabs button')];
+  let cur = 0, timer = 0, vis = false;
+  const show = i => {
+    cur = (i + imgs.length) % imgs.length;
+    imgs.forEach((e, j) => e.classList.toggle('on', j === cur));
+    sgs.forEach((e, j) => e.classList.toggle('on', j === cur));
+    tabs.forEach((t, j) => t.setAttribute('aria-selected', j === cur));
+  };
+  const restart = () => { clearInterval(timer); if (!calm && vis) timer = setInterval(() => { show(cur + 1); const t = tabs[cur], box = t.parentElement; if (box.scrollWidth > box.clientWidth) box.scrollTo({left: t.offsetLeft - 16, behavior: 'smooth'}); }, 5200); };
+  tabs.forEach((t, j) => t.addEventListener('click', () => { show(j); restart(); }));
+  sc.addEventListener('pointerenter', () => clearInterval(timer));
+  sc.addEventListener('pointerleave', restart);
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; restart(); }, {threshold: .35}).observe(sc);
+
+  const askBar = $('askBar'), rise = $('rise'), hero = document.querySelector('.hero'), mark = document.querySelector('.foot-mark'), markSpan = mark.firstElementChild;
+  const c01 = v => Math.max(0, Math.min(1, v));
+  let t2 = false;
+  function fx2(){
+    t2 = false; if (calm) return;
+    const H = innerHeight;
+    let r = sc.getBoundingClientRect();
+    if (r.bottom > -200 && r.top < H + 200) sc.style.setProperty('--sk', c01((H - r.top) / (H * 0.6)).toFixed(3));
+    r = askBar.getBoundingClientRect();
+    if (r.bottom > -400 && r.top < H + 400) rise.style.setProperty('--rk', c01((H * 0.95 - r.bottom) / (H * 0.42)).toFixed(3));
+    if (scrollY < H * 1.3) hero.style.setProperty('--hk', c01(scrollY / (H * 0.7)).toFixed(3));
+    r = mark.getBoundingClientRect();
+    if (r.top < H + 100) markSpan.style.setProperty('--fk', c01((H - r.top) / (r.height * 1.1)).toFixed(3));
+  }
+  addEventListener('scroll', () => { if (!t2) { t2 = true; requestAnimationFrame(fx2); } }, {passive:true});
+  addEventListener('resize', fx2); fx2();
+
+  const fl = [...document.querySelectorAll('.foot-lang')];
+  const markLang = () => fl.forEach(b => b.setAttribute('aria-pressed', b.dataset.l === (document.documentElement.lang || 'en').slice(0, 2)));
+  fl.forEach(b => b.addEventListener('click', () => { if (b.getAttribute('aria-pressed') !== 'true') $('lang').click(); }));
+  document.addEventListener('langchange', markLang); markLang();
+}
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#ask,#email').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
